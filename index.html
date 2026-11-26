@@ -20,15 +20,24 @@
                         brand: {
                             black: '#111111',
                             dark: '#1a1a1a',
-                            yellow: '#f5b800', // Inspirado no logo
+                            yellow: '#f5b800',
                             hover: '#d9a300',
-                            green: '#25D366' // WhatsApp e Estoque
+                            green: '#25D366'
                         }
                     }
                 }
             }
         }
     </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
 </head>
 <body class="bg-brand-black text-white font-sans antialiased flex flex-col min-h-screen">
 
@@ -36,9 +45,9 @@
     <header class="bg-brand-dark/95 backdrop-blur-md border-b border-white/10 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo Simulado -->
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full border-2 border-brand-yellow flex items-center justify-center bg-black overflow-hidden relative">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div id="logo-container" class="w-12 h-12 rounded-full border-2 border-brand-yellow flex items-center justify-center bg-black overflow-hidden relative">
                         <div class="grid grid-cols-2 gap-0.5 w-5 h-5">
                             <div class="bg-brand-yellow"></div>
                             <div class="bg-brand-yellow"></div>
@@ -47,10 +56,11 @@
                         </div>
                     </div>
                     <span class="font-heading font-black text-2xl tracking-wide uppercase">Pisos<span class="text-brand-yellow">Lux</span></span>
-                </div>
+                </a>
                 
                 <!-- Menu Desktop -->
                 <nav class="hidden md:flex space-x-8">
+                    <a href="#galeria" class="text-gray-300 hover:text-brand-yellow font-semibold text-sm uppercase tracking-wider transition-colors">Galeria</a>
                     <a href="#beneficios" class="text-gray-300 hover:text-brand-yellow font-semibold text-sm uppercase tracking-wider transition-colors">Benefícios</a>
                     <a href="#aplicacoes" class="text-gray-300 hover:text-brand-yellow font-semibold text-sm uppercase tracking-wider transition-colors">Aplicações</a>
                     <a href="#especificacoes" class="text-gray-300 hover:text-brand-yellow font-semibold text-sm uppercase tracking-wider transition-colors">Ficha Técnica</a>
@@ -67,10 +77,9 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="relative bg-brand-black overflow-hidden pt-12 pb-20 lg:pt-24 lg:pb-32">
+    <section id="inicio" class="relative bg-brand-black overflow-hidden pt-12 pb-20 lg:pt-24 lg:pb-28">
         <div class="absolute inset-0">
-            <!-- Imagem de fundo simulando textura de borracha/academia escurecida -->
-            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" alt="Textura de piso" class="w-full h-full object-cover opacity-20">
+            <img id="img-hero-fundo" src="" alt="Textura de piso" class="w-full h-full object-cover opacity-20">
             <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-black/90 to-transparent"></div>
         </div>
 
@@ -98,24 +107,66 @@
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
                         Garanta já o seu!
                     </button>
+                    <a href="#galeria" class="border border-white/20 hover:border-brand-yellow text-white hover:text-brand-yellow font-heading font-bold text-base uppercase tracking-wider py-4 px-7 rounded-lg flex items-center justify-center gap-2 transition-colors">
+                        Ver Fotos e Vídeos
+                    </a>
                 </div>
             </div>
 
-            <!-- Imagem Destaque (Composição Simulando o Post) -->
+            <!-- Imagem Destaque -->
             <div class="relative mt-10 lg:mt-0 mx-auto w-full max-w-md lg:max-w-full">
                 <div class="absolute inset-0 bg-brand-yellow rounded-full blur-3xl opacity-20 animate-pulse"></div>
                 <div class="relative rounded-full border-4 border-brand-green/80 overflow-hidden shadow-2xl aspect-square bg-brand-dark flex items-center justify-center p-8">
-                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop" alt="Pilhas de placas de piso de borracha" class="w-full h-full object-cover rounded-full opacity-80 mix-blend-lighten">
-                    <div class="absolute bottom-10 bg-brand-black/90 px-6 py-3 rounded-lg border border-white/10 shadow-xl backdrop-blur-sm">
-                        <span class="block font-heading font-black text-white text-2xl italic">"Qualidade Comprovada"</span>
+                    <img id="img-hero-destaque" src="" alt="Pilhas de placas de piso de borracha" class="w-full h-full object-cover rounded-full opacity-80 mix-blend-lighten">
+                    
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Galeria de Fotos e Vídeos (Carrossel) -->
+    <section id="galeria" class="py-20 bg-brand-dark border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-yellow font-heading font-bold text-xs uppercase tracking-widest">Veja de perto</span>
+                <h2 class="font-heading text-3xl md:text-4xl font-black text-white mt-2 mb-4">Nosso Piso na Prática</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Confira fotos reais e vídeos do acabamento, espessura e aplicação do piso de borracha PisosLux.</p>
+                <div class="w-24 h-1 bg-brand-yellow mx-auto mt-5"></div>
+            </div>
+
+            <!-- Container Principal do Carrossel -->
+            <div class="relative bg-brand-black rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+                <!-- Área dos Slides -->
+                <div id="carousel-track" class="relative w-full h-[360px] sm:h-[460px] md:h-[540px] bg-black select-none"></div>
+
+                <!-- Botão Anterior -->
+                <button id="btn-prev" aria-label="Slide anterior" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-brand-yellow text-white hover:text-black border border-white/20 flex items-center justify-center transition-all shadow-lg backdrop-blur-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <!-- Botão Próximo -->
+                <button id="btn-next" aria-label="Próximo slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-brand-yellow text-white hover:text-black border border-white/20 flex items-center justify-center transition-all shadow-lg backdrop-blur-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <!-- Barra Inferior (Legenda + Contador) -->
+                <div class="bg-brand-black/95 border-t border-white/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span id="carousel-badge" class="px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider bg-brand-yellow/20 text-brand-yellow border border-brand-yellow/30">Foto</span>
+                        <p id="carousel-caption" class="text-sm sm:text-base font-semibold text-gray-200"></p>
+                    </div>
+                    <span id="carousel-counter" class="text-xs font-heading font-bold text-gray-400 tracking-wider">1 / 1</span>
+                </div>
+            </div>
+
+            <!-- Miniaturas -->
+            <div id="carousel-thumbs" class="mt-5 flex items-center justify-start gap-3 overflow-x-auto no-scrollbar py-2 px-1"></div>
+        </div>
+    </section>
+
     <!-- Benefícios -->
-    <section id="beneficios" class="py-20 bg-brand-dark border-t border-white/5">
+    <section id="beneficios" class="py-20 bg-brand-black border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="font-heading text-3xl md:text-4xl font-black text-white mb-4">Por que escolher a PisosLux?</h2>
@@ -123,27 +174,24 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-brand-black p-8 rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition-colors group">
-                    <div class="w-16 h-16 bg-brand-dark rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <div class="bg-brand-dark p-8 rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition-colors group">
+                    <div class="w-16 h-16 bg-brand-black rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                     </div>
                     <h3 class="font-heading text-xl font-bold text-white mb-3">Mais Segurança</h3>
                     <p class="text-gray-400">Superfície antiderrapante com alta absorção de impacto, prevenindo lesões e acidentes em áreas de risco.</p>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="bg-brand-black p-8 rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition-colors group">
-                    <div class="w-16 h-16 bg-brand-dark rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <div class="bg-brand-dark p-8 rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition-colors group">
+                    <div class="w-16 h-16 bg-brand-black rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                     </div>
                     <h3 class="font-heading text-xl font-bold text-white mb-3">Resistência de Verdade</h3>
                     <p class="text-gray-400">Fabricado para suportar tráfego intenso, queda de pesos livres e maquinários pesados sem deformar.</p>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="bg-brand-black p-8 rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition-colors group">
-                    <div class="w-16 h-16 bg-brand-dark rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <div class="bg-brand-dark p-8 rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition-colors group">
+                    <div class="w-16 h-16 bg-brand-black rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
                     </div>
                     <h3 class="font-heading text-xl font-bold text-white mb-3">Conforto Acústico</h3>
@@ -153,8 +201,8 @@
         </div>
     </section>
 
-    <!-- Aplicações (Galeria) -->
-    <section id="aplicacoes" class="py-20 bg-brand-black">
+    <!-- Aplicações -->
+    <section id="aplicacoes" class="py-20 bg-brand-dark border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                 <div>
@@ -166,32 +214,8 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="relative h-64 rounded-xl overflow-hidden group">
-                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
-                        <span class="font-heading font-bold text-xl text-white">Academias</span>
-                    </div>
-                </div>
-                <div class="relative h-64 rounded-xl overflow-hidden group">
-                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
-                        <span class="font-heading font-bold text-xl text-white">Box de Crossfit</span>
-                    </div>
-                </div>
-                <div class="relative h-64 rounded-xl overflow-hidden group">
-                    <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
-                        <span class="font-heading font-bold text-xl text-white">Áreas Infantis / Playgrounds</span>
-                    </div>
-                </div>
-                <div class="relative h-64 rounded-xl overflow-hidden group">
-                    <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?q=80&w=1469&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
-                        <span class="font-heading font-bold text-xl text-white">Ambientes Industriais</span>
-                    </div>
-                </div>
-            </div>
+            <!-- Grid de Aplicações injetado via JS -->
+            <div id="grid-aplicacoes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
             
             <button onclick="solicitarOrcamento('Aplicações Mobile')" class="md:hidden mt-8 w-full border-2 border-brand-yellow text-brand-yellow hover:bg-brand-yellow hover:text-black font-bold uppercase py-4 rounded-lg transition-colors">
                 Solicitar Metragem
@@ -200,14 +224,14 @@
     </section>
 
     <!-- Especificações e FAQ -->
-    <section id="especificacoes" class="py-20 bg-brand-dark border-t border-white/5">
+    <section id="especificacoes" class="py-20 bg-brand-black border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-2 gap-16">
                 
                 <!-- Ficha Técnica -->
                 <div>
                     <h2 class="font-heading text-3xl font-black text-white mb-8">Ficha Técnica</h2>
-                    <div class="bg-brand-black border border-white/10 rounded-2xl overflow-hidden">
+                    <div class="bg-brand-dark border border-white/10 rounded-2xl overflow-hidden">
                         <table class="w-full text-left border-collapse">
                             <tbody>
                                 <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
@@ -220,7 +244,7 @@
                                 </tr>
                                 <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
                                     <th class="py-4 px-6 text-gray-400 font-medium">Espessura</th>
-                                    <td class="py-4 px-6 font-bold text-white">Consultar opções (11mm a 40mm)</td>
+                                    <td class="py-4 px-6 font-bold text-white">Consultar opções (10mm a 15mm)</td>
                                 </tr>
                                 <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
                                     <th class="py-4 px-6 text-gray-400 font-medium">Instalação</th>
@@ -239,9 +263,7 @@
                 <div>
                     <h2 class="font-heading text-3xl font-black text-white mb-8">Perguntas Frequentes</h2>
                     <div class="space-y-4">
-                        
-                        <!-- Item FAQ -->
-                        <div class="bg-brand-black border border-white/10 rounded-xl overflow-hidden">
+                        <div class="bg-brand-dark border border-white/10 rounded-xl overflow-hidden">
                             <button onclick="toggleFAQ(this)" class="w-full flex justify-between items-center py-5 px-6 focus:outline-none">
                                 <span class="font-bold text-left text-white">Vocês têm pronta entrega?</span>
                                 <svg class="w-6 h-6 text-brand-yellow transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -251,8 +273,7 @@
                             </div>
                         </div>
 
-                        <!-- Item FAQ -->
-                        <div class="bg-brand-black border border-white/10 rounded-xl overflow-hidden">
+                        <div class="bg-brand-dark border border-white/10 rounded-xl overflow-hidden">
                             <button onclick="toggleFAQ(this)" class="w-full flex justify-between items-center py-5 px-6 focus:outline-none">
                                 <span class="font-bold text-left text-white">Como calculo a quantidade necessária?</span>
                                 <svg class="w-6 h-6 text-brand-yellow transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -262,8 +283,7 @@
                             </div>
                         </div>
 
-                        <!-- Item FAQ -->
-                        <div class="bg-brand-black border border-white/10 rounded-xl overflow-hidden">
+                        <div class="bg-brand-dark border border-white/10 rounded-xl overflow-hidden">
                             <button onclick="toggleFAQ(this)" class="w-full flex justify-between items-center py-5 px-6 focus:outline-none">
                                 <span class="font-bold text-left text-white">O piso pode ficar em área externa?</span>
                                 <svg class="w-6 h-6 text-brand-yellow transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -272,7 +292,6 @@
                                 Sim, a borracha premium possui altíssima resistência a intempéries (sol e chuva), mantendo suas propriedades antiderrapantes mesmo quando molhado.
                             </div>
                         </div>
-
                     </div>
                 </div>
 
@@ -281,7 +300,7 @@
     </section>
 
     <!-- Rodapé CTA Final -->
-    <footer class="bg-brand-black border-t border-white/10 pt-16 pb-8">
+    <footer class="bg-brand-dark border-t border-white/10 pt-16 pb-8">
         <div class="max-w-4xl mx-auto px-4 text-center">
             <h2 class="font-heading text-4xl font-black text-white mb-6">Pronto para transformar seu piso?</h2>
             <p class="text-gray-400 mb-10 text-lg">Pare de adiar a segurança e o conforto do seu espaço. Fale com um especialista PisosLux agora mesmo e receba seu orçamento sem compromisso em minutos.</p>
@@ -299,35 +318,257 @@
         </div>
     </footer>
 
-    <!-- Botão WhatsApp Flutuante (Fixo) -->
-    <button onclick="solicitarOrcamento('Botão Flutuante')" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:bg-[#1ebe57] transition-transform transform hover:scale-110 flex items-center justify-center animate-bounce">
+    <!-- Botão WhatsApp Flutuante -->
+    <button onclick="solicitarOrcamento('Botão Flutuante')" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:bg-[#1ebe57] transition-transform transform hover:scale-110 flex items-center justify-center animate-bounce">
         <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
     </button>
 
-    <!-- JavaScript Lógico -->
+    <!-- JavaScript -->
     <script>
-        // Substitua pelo número real da PisosLux
-        const NUMERO_WHATSAPP = '5511999999999';
+        // =========================================================================
+        // CENTRAL DE CONFIGURAÇÃO DE MÍDIAS E CONTATO (EDITE APENAS AQUI)
+        // =========================================================================
+        const NUMERO_WHATSAPP = '5521998681216';
+        const EXTENSAO_FOTO = '.jpeg';
 
-        function solicitarOrcamento(origem) {
-            const mensagem = `Olá, vim pelo site! Gostaria de pedir um orçamento para o Piso de Borracha Premium. Pode me passar os valores e informações sobre o estoque disponível?`;
-            const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
-            window.open(url, '_blank');
+        const CONFIG_MIDIAS = {
+            pasta: 'arq/', // Pasta dos arquivos locais do carrossel (deixe '' se estiverem junto do index.html)
+            logo: null,    // Ex: 'logo.png' se quiser usar imagem no topo
+
+            // Imagens originais da internet (Hero)
+            heroFundo: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop',
+            heroDestaque: 'fotohome.jpeg',
+
+            // Carrossel completo com seus arquivos locais (4 vídeos + 10 fotos)
+            galeria: [
+                { arquivo: 'video1.mp4', poster: `foto9${EXTENSAO_FOTO}`, legenda: 'Demonstração real de resistência e absorção de impacto' },
+                { arquivo: `foto1${EXTENSAO_FOTO}`, legenda: 'Placas de piso de borracha premium prontas para entrega' },
+                { arquivo: `foto5${EXTENSAO_FOTO}`, legenda: 'Segurança e conforto para academias e espaços fitness' },
+                { arquivo: 'video2.mp4', poster: `foto7${EXTENSAO_FOTO}`, legenda: 'Detalhes da espessura e qualidade do material' },
+                { arquivo: `foto6${EXTENSAO_FOTO}`, legenda: 'Resistência comprovada contra impactos de pesos livres' },
+                { arquivo: `foto7${EXTENSAO_FOTO}`, legenda: 'Estoque disponível para envio imediato' },
+                { arquivo: 'video3.mp4', poster: `foto5${EXTENSAO_FOTO}`, legenda: 'PisosLux aplicado na prática' },
+                { arquivo: `foto8${EXTENSAO_FOTO}`, legenda: 'Visual moderno e profissional para o seu ambiente' },
+                { arquivo: `foto10${EXTENSAO_FOTO}`, legenda: 'Qualidade PisosLux em cada detalhe' },
+                { arquivo: 'video4.mp4', poster: `foto8${EXTENSAO_FOTO}`, legenda: 'Visão geral das placas de borracha PisosLux' },
+            ],
+
+            // Imagens originais da internet (Aplicações)
+            aplicacoes: [
+                { titulo: 'Academias', arquivo: 'https://greenlifeacademias.com.br/wp/wp-content/uploads/2019/10/greenlife-parquelandia9.jpg' },
+                { titulo: 'Box de Crossfit', arquivo: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop' },
+                { titulo: 'Áreas Infantis / Playgrounds', arquivo: 'https://tse4.mm.bing.net/th/id/OIP.zS80tTgpJsjHc28SGZF_cgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' },
+                { titulo: 'Ambientes Industriais', arquivo: 'https://http2.mlstatic.com/D_NQ_NP_927551-MLB74438904177_022024-O.webp' }
+            ]
+        };
+        // =========================================================================
+
+        function resolverCaminho(arquivo) {
+            if (!arquivo) return '';
+            if (/^https?:\/\//i.test(arquivo)) return arquivo;
+            return `${CONFIG_MIDIAS.pasta}${arquivo}`;
         }
 
+        function ehVideo(arquivo) {
+            return /\.(mp4|webm|ogg|mov)$/i.test(arquivo);
+        }
+
+        function injetarMidiasFixas() {
+            if (CONFIG_MIDIAS.logo) {
+                const logoContainer = document.getElementById('logo-container');
+                logoContainer.innerHTML = `<img src="${resolverCaminho(CONFIG_MIDIAS.logo)}" alt="Logo PisosLux" class="w-full h-full object-cover">`;
+            }
+
+            document.getElementById('img-hero-fundo').src = resolverCaminho(CONFIG_MIDIAS.heroFundo);
+            document.getElementById('img-hero-destaque').src = resolverCaminho(CONFIG_MIDIAS.heroDestaque);
+
+            const gridAplicacoes = document.getElementById('grid-aplicacoes');
+            gridAplicacoes.innerHTML = CONFIG_MIDIAS.aplicacoes.map(item => `
+                <div class="relative h-64 rounded-xl overflow-hidden group bg-brand-black">
+                    <img src="${resolverCaminho(item.arquivo)}" alt="${item.titulo}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
+                        <span class="font-heading font-bold text-xl text-white">${item.titulo}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Carrossel
+        let slideAtual = 0;
+        const track = document.getElementById('carousel-track');
+        const thumbsContainer = document.getElementById('carousel-thumbs');
+        const captionEl = document.getElementById('carousel-caption');
+        const badgeEl = document.getElementById('carousel-badge');
+        const counterEl = document.getElementById('carousel-counter');
+
+        function iniciarCarrossel() {
+            track.innerHTML = '';
+            thumbsContainer.innerHTML = '';
+
+            CONFIG_MIDIAS.galeria.forEach((item, index) => {
+                const isVideo = ehVideo(item.arquivo);
+                const src = resolverCaminho(item.arquivo);
+                const poster = item.poster ? resolverCaminho(item.poster) : '';
+
+                const slide = document.createElement('div');
+                slide.className = `carousel-slide absolute inset-0 w-full h-full flex items-center justify-center transition-opacity duration-500 ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`;
+
+                if (isVideo) {
+                    slide.innerHTML = `
+                        <video 
+                            src="${src}" 
+                            ${poster ? `poster="${poster}"` : ''} 
+                            ${index === 0 ? 'autoplay' : ''}
+                            loop
+                            muted
+                            playsinline
+                            controls
+                            preload="auto"
+                            class="w-full h-full object-contain bg-black"
+                        >
+                            Seu navegador não suporta a reprodução de vídeo.
+                        </video>
+                    `;
+                } else {
+                    slide.innerHTML = `
+                        <img 
+                            src="${src}" 
+                            alt="${item.legenda}" 
+                            class="w-full h-full object-contain bg-black"
+                            loading="lazy"
+                        >
+                    `;
+                }
+                track.appendChild(slide);
+
+                const thumb = document.createElement('button');
+                thumb.type = 'button';
+                thumb.onclick = () => irParaSlide(index);
+                thumb.className = `carousel-thumb relative flex-shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-lg overflow-hidden border-2 transition-all bg-brand-black ${index === 0 ? 'border-brand-yellow scale-105 opacity-100' : 'border-white/10 opacity-60 hover:opacity-100'}`;
+
+                if (isVideo) {
+                    thumb.innerHTML = `
+                        ${poster 
+                            ? `<img src="${poster}" alt="Vídeo ${index + 1}" class="w-full h-full object-cover opacity-75">`
+                            : `<div class="w-full h-full bg-brand-dark"></div>`
+                        }
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/40">
+                            <div class="w-7 h-7 rounded-full bg-brand-yellow text-black flex items-center justify-center shadow">
+                                <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    thumb.innerHTML = `<img src="${src}" alt="${item.legenda}" class="w-full h-full object-cover">`;
+                }
+                thumbsContainer.appendChild(thumb);
+            });
+
+            atualizarInterfaceCarrossel();
+            reproduzirVideoAtivo();
+        }
+
+        function pausarTodosVideos() {
+            track.querySelectorAll('video').forEach(video => {
+                if (!video.paused) video.pause();
+            });
+        }
+
+        function reproduzirVideoAtivo() {
+            const slides = track.querySelectorAll('.carousel-slide');
+            const videoAtivo = slides[slideAtual]?.querySelector('video');
+            if (!videoAtivo) return;
+
+            videoAtivo.currentTime = 0;
+            const playPromise = videoAtivo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    videoAtivo.muted = true;
+                    videoAtivo.play().catch(() => {});
+                });
+            }
+        }
+
+        function irParaSlide(novoIndex) {
+            pausarTodosVideos();
+
+            const total = CONFIG_MIDIAS.galeria.length;
+            slideAtual = (novoIndex + total) % total;
+
+            const slides = track.querySelectorAll('.carousel-slide');
+            const thumbs = thumbsContainer.querySelectorAll('.carousel-thumb');
+
+            slides.forEach((slide, i) => {
+                if (i === slideAtual) {
+                    slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                }
+            });
+
+            thumbs.forEach((thumb, i) => {
+                if (i === slideAtual) {
+                    thumb.classList.remove('border-white/10', 'opacity-60');
+                    thumb.classList.add('border-brand-yellow', 'scale-105', 'opacity-100');
+                    thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    thumb.classList.remove('border-brand-yellow', 'scale-105', 'opacity-100');
+                    thumb.classList.add('border-white/10', 'opacity-60');
+                }
+            });
+
+            atualizarInterfaceCarrossel();
+            reproduzirVideoAtivo();
+        }
+
+        function atualizarInterfaceCarrossel() {
+            const item = CONFIG_MIDIAS.galeria[slideAtual];
+            captionEl.textContent = item.legenda;
+            counterEl.textContent = `${slideAtual + 1} / ${CONFIG_MIDIAS.galeria.length}`;
+
+            if (ehVideo(item.arquivo)) {
+                badgeEl.textContent = 'Vídeo';
+                badgeEl.className = 'px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider bg-brand-green/20 text-brand-green border border-brand-green/30';
+            } else {
+                badgeEl.textContent = 'Foto';
+                badgeEl.className = 'px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider bg-brand-yellow/20 text-brand-yellow border border-brand-yellow/30';
+            }
+        }
+
+        document.getElementById('btn-prev').addEventListener('click', () => irParaSlide(slideAtual - 1));
+        document.getElementById('btn-next').addEventListener('click', () => irParaSlide(slideAtual + 1));
+
+        // Suporte a swipe no mobile
+        let touchStartX = 0;
+        track.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+            const distancia = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(distancia) > 50) {
+                irParaSlide(distancia < 0 ? slideAtual + 1 : slideAtual - 1);
+            }
+        }, { passive: true });
+
+        // Inicialização
+        injetarMidiasFixas();
+        iniciarCarrossel();
+
+        // WhatsApp
+        function solicitarOrcamento(origem) {
+            const mensagem = `Olá, vim pelo site! Gostaria de pedir um orçamento para o Piso de Borracha Premium. Pode me passar os valores e informações sobre o estoque disponível?`;
+            window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`, '_blank');
+        }
+
+        // FAQ Accordion
         function toggleFAQ(button) {
             const content = button.nextElementSibling;
             const icon = button.querySelector('svg');
-            
-            // Alterna visibilidade do conteúdo
             content.classList.toggle('hidden');
-            
-            // Gira o ícone
-            if(content.classList.contains('hidden')) {
-                icon.classList.remove('rotate-180');
-            } else {
-                icon.classList.add('rotate-180');
-            }
+            icon.classList.toggle('rotate-180');
         }
     </script>
 </body>
